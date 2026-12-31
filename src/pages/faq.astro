@@ -8,48 +8,62 @@ const metadata = {
   description: 'Frequently asked questions about estate planning, wills, trusts, powers of attorney, and probate.',
 };
 
+// FAQ answers drafted for client review. Openings are from the prior site; the rest was completed for review.
 const faqs = [
   {
     q: 'Why not just add my relatives to my deeds and bank accounts?',
-    a: 'A common mistake. Sometimes called self-help estate planning, adding loved ones, even trusted loved ones, as owners of your property…',
+    a: 'A common mistake. Sometimes called self-help estate planning, adding loved ones, even trusted loved ones, as owners of your property can create problems you did not intend. A co-owner may be able to sell or borrow against the property, and the asset can become exposed to that person’s creditors, divorce, or lawsuits. Adding a child to a deed can also change the tax basis the child receives, and it may affect Medicaid or other benefit planning. Joint ownership does not replace a will or trust for the rest of your estate, and it can leave out other family members. A coordinated plan can pass property with clearer instructions and fewer surprises. Rules differ by state, including Idaho, Texas, and Oklahoma. Call 888-413-2595 if you want to talk through your accounts and deeds.',
   },
   {
     q: 'What are beneficiary designations and payable on death accounts?',
-    a: 'Beneficiary designations, sometimes called payable on death provisions, are often used on retirement accounts, life insurance policies, bank accounts, brokerage…',
+    a: 'Beneficiary designations, sometimes called payable on death provisions, are often used on retirement accounts, life insurance policies, bank accounts, brokerage accounts, and similar contracts. When the owner dies, the named beneficiary can usually collect the asset without it passing under the will. That can be useful, but the designation controls even if the will says something different. An old form, a deceased beneficiary, or a missing contingent beneficiary can send the asset somewhere you did not intend, or back into the probate estate. These designations should be reviewed whenever your family or plan changes, and they should match the rest of your documents. They do not, by themselves, manage money for a minor or a beneficiary who needs help handling funds.',
   },
   {
     q: 'What does intestacy mean?',
-    a: 'If you die without a Will, you have died intestate. The laws of your state will dictate how to dispose…',
+    a: 'If you die without a Will, you have died intestate. The laws of your state will dictate how to dispose of probate property, not the wishes you may have told family members. In Idaho, those default rules are part of the Uniform Probate Code and depend on who survives you, such as a spouse, children, or other relatives. Idaho is a community property state, so the character of the property can matter. Texas and Oklahoma have their own intestacy rules, and the result may not match what you would have chosen. Intestacy also does not let you name a guardian for a minor child or set conditions on a gift. A will or trust is how you give those instructions. Contact the firm if you want to discuss what intestacy would mean for your family.',
   },
   {
     q: 'What is a living will?',
-    a: 'Sometimes called a Directive to Physicians, a Living Will allows you to state your medial treatment wishes in the event…',
+    a: 'Sometimes called a Directive to Physicians, a Living Will allows you to state your medial treatment wishes in the event you cannot communicate them yourself. It is aimed at serious medical situations, such as whether you want life-sustaining treatment continued or withdrawn if recovery is not expected. It is different from a power of attorney for health care, which names a person to make decisions and speak with providers. Many people use both: the directive records your wishes, and the health care agent carries them out and handles related decisions. The form and signing rules vary by state. In Idaho, these documents are part of planning for incapacity, not a substitute for a will that distributes property at death. Review them if your health, family, or preferences change.',
   },
   {
     q: 'What is a power of attorney and when do I need one?',
-    a: 'A Power of Attorney allows you to appoint someone you know and trust to make decisions on your behalf. A…',
+    a: 'A Power of Attorney allows you to appoint someone you know and trust to make decisions on your behalf. A financial power of attorney can authorize that person, often called the agent, to handle banking, bills, property, and similar matters if you are unavailable or unable to act. It can be limited or broad, and a durable power of attorney is written to remain effective if you later become incapacitated. It does not replace a will, and the agent’s authority generally ends at death. Without one, family may need a court guardianship or conservatorship to manage affairs, which takes time and court oversight. Choose the agent carefully, and review the document if your circumstances change. Call 888-413-2595 to discuss whether a power of attorney fits your plan.',
   },
   {
     q: 'What is a Will?',
-    a: 'A will is a document which, when prepared and signed according to law, describes how you would like the property…',
+    a: 'A will is a document which, when prepared and signed according to law, describes how you would like the property you own at death to be distributed, and who should handle that process. In Idaho, a typical witnessed will must be in writing, signed by the person making it, and signed by at least two witnesses. Idaho also recognizes certain handwritten wills, but those are easy to get wrong. A will can nominate a personal representative and, where needed, a guardian for a minor child. It does not control assets that pass by beneficiary designation, joint ownership, or a funded trust. Signing rules differ in Texas and Oklahoma, so a will should be prepared for the state that applies. The firm can help you decide whether a will, a trust, or both belongs in your plan.',
   },
   {
     q: 'Who should have a revocable living trust?',
-    a: 'A revocable living trust is useful for most anyone who owns assets held under some form of title, such as…',
+    a: 'A revocable living trust is useful for most anyone who owns assets held under some form of title, such as a home, land, or investment accounts, and who wants those assets managed during incapacity and transferred at death without relying only on a will. It is often considered when probate would otherwise be needed, when property is owned in more than one state, or when a beneficiary should not receive everything outright. A trust only controls assets that are actually transferred into it or paid to it, so funding matters. It is not required for every person, and a will may still be needed for assets left outside the trust. Whether a trust is appropriate depends on your property, family, and the states involved. Contact the firm to discuss your situation.',
   },
   {
     q: 'What is a revocable living trust?',
-    a: 'A revocable living trust is an agreement between three parties: 1) The Trust-makers; 2) The Trustee(s) (or Trust Managers); and…',
+    a: 'A revocable living trust is an agreement between three parties: 1) The Trust-makers; 2) The Trustee(s) (or Trust Managers); and 3) the beneficiaries who are intended to benefit from the trust. While you are living and able, you can usually serve as trustee, keep control, and change or revoke the trust. A successor trustee steps in if you cannot manage the trust or after your death, and follows the written instructions for management and distribution. Because the trust can be changed during your lifetime, it does not by itself freeze your assets or provide the same protection as some irrevocable trusts. Property must be retitled or otherwise directed to the trust for those instructions to apply. A pour-over will is often used for assets left outside it.',
   },
   {
     q: 'What is probate?',
-    a: 'Probate a legal process by which ownership rights from the estate of a deceased person are counted and transferred in…',
+    a: 'Probate a legal process by which ownership rights from the estate of a deceased person are counted and transferred in an orderly way. Idaho has adopted the Uniform Probate Code. In an uncontested matter, informal probate before the court registrar is often available. Formal probate is a court proceeding used when there is a dispute, a question about the will, or another issue that needs a judge. Some smaller Idaho estates may qualify to collect personal property by affidavit, currently when the probate estate is within the statutory limit and other requirements are met, including a waiting period after death. Real estate titled only in the decedent’s name often still needs a probate or another authorized transfer. Assets with a beneficiary, joint owner, or trust may pass outside probate. Texas and Oklahoma procedures differ. The firm assists with probate in North Idaho, including Kootenai County. Call 888-413-2595 about an estate.',
   },
 ];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
 ---
 
 <Layout metadata={metadata}>
-  <StructuredData slot="head" schema={legalServiceSchema} />
+  <StructuredData slot="head" schema={[legalServiceSchema, faqSchema]} />
   <section class="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-16">
     <h1 class="text-4xl md:text-5xl font-heading text-heading">Frequently Asked Questions</h1>
     <p class="mt-5 leading-relaxed">
@@ -66,5 +80,8 @@ const faqs = [
         ))
       }
     </div>
+    <p class="mt-8 text-sm leading-relaxed text-muted">
+      The information on this page is general and is not legal advice. Contact us to discuss your situation.
+    </p>
   </section>
 </Layout>
