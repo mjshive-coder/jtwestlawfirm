@@ -9,7 +9,8 @@ import { formDisclaimer, site } from '~/data/site';
 const entry = await getEntry('downloads', 'first-steps-after-a-loss-idaho');
 if (!entry) throw new Error('Missing download entry');
 const { Content } = await render(entry);
-const pdfReady = fs.existsSync(path.join(process.cwd(), 'public', entry.data.file.replace(/^\//, '')));
+const pdfReady =
+  site.checklistApproved && fs.existsSync(path.join(process.cwd(), 'public', entry.data.file.replace(/^\//, '')));
 const crumbs = [{ name: 'Resources', href: '/resources/' }, { name: entry.data.title }];
 ---
 
@@ -27,7 +28,7 @@ const crumbs = [{ name: 'Resources', href: '/resources/' }, { name: entry.data.t
         </p>
       ) : (
         <p class="mb-6 leading-relaxed">
-          Request the checklist. The PDF is not posted yet, and the firm can follow up after review.
+          Request the checklist. The download stays unavailable until the attorney approves it.
         </p>
       )
     }

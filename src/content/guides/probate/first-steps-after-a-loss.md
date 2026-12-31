@@ -1,6 +1,6 @@
 ---
 title: First steps after a loss
-description: A calm first-steps outline for families after a death in Idaho. General information for attorney review.
+description: "First steps after a death for families in Coeur d'Alene and North Idaho. General probate information for attorney review."
 answer: After a death, the first practical steps are to secure the home and important papers, order death certificates, and avoid distributing property until you know how each asset is titled. You do not have to solve the whole estate in the first few days.
 hub: probate
 order: 1

@@ -1,6 +1,6 @@
 ---
 title: Beneficiary designations and your will
-description: Why a will does not override a beneficiary designation on a retirement account, life insurance policy, or payable-on-death account.
+description: "Estate planning note for Idaho families, including Coeur d'Alene: a will usually does not override a beneficiary designation."
 excerpt: A will controls probate property. A beneficiary form usually controls the account or policy it is attached to, even if the will names someone else.
 answer: A will controls probate property. A beneficiary designation usually controls the account or policy it is attached to, even if the will names someone else.
 publishDate: 2026-12-24

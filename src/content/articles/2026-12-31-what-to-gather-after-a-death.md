@@ -1,6 +1,6 @@
 ---
 title: What to gather after a death
-description: A short list of papers families often need after a death in Idaho. General information for attorney review.
+description: "Papers families in Coeur d'Alene and North Idaho often gather after a death, before any probate filing."
 excerpt: Death certificates, the will or trust, and a list of how each asset is owned are a practical starting point. Gathering papers is not the same as authority to distribute them.
 answer: Families usually need death certificates, the will or trust if one exists, and a list of assets showing how each asset is owned. Gathering papers is not the same as having authority to distribute them.
 publishDate: 2026-12-31

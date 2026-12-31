@@ -1,6 +1,6 @@
 ---
-title: Personal representative duties
-description: General duties of an Idaho personal representative, sometimes called an executor or administrator.
+title: Personal representative duties in Idaho
+description: "General duties of an Idaho personal representative for families in Coeur d'Alene and North Idaho."
 answer: A personal representative is the person appointed to gather probate assets, protect them, deal with creditors, and distribute what remains to the people entitled to receive it. The representative acts for the estate, not for personal convenience, and should keep records.
 hub: probate
 order: 5

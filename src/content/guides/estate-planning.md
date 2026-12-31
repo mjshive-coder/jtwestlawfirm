@@ -1,6 +1,6 @@
 ---
-title: Estate planning
-description: Estate planning for Idaho and Texas clients, including wills, trusts, powers of attorney, and health care directives.
+title: "Estate planning in Coeur d'Alene and Idaho"
+description: "Estate planning for Idaho and Texas clients from Coeur d'Alene, including wills, trusts, powers of attorney, and health care directives."
 answer: Estate planning is the set of documents and beneficiary choices that say who can act for you during life and who should receive property at death. J. West Law Firm prepares estate plans for clients in Idaho and Texas. The older site also mentioned Oklahoma estate planning; that work is secondary to the Idaho practice.
 hub: estate-planning
 order: 0

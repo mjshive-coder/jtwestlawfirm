@@ -1,6 +1,6 @@
 ---
 title: Beneficiary designations
-description: How beneficiary designations and payable-on-death accounts fit with a will or trust.
+description: "How beneficiary designations fit with a will or trust in an Idaho estate plan, including for Coeur d'Alene clients."
 answer: A beneficiary designation tells a bank, insurer, or retirement plan who should receive that account at death. The designation usually controls that asset even if a will says something else.
 hub: estate-planning
 order: 5

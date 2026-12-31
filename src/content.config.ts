@@ -16,7 +16,7 @@ const seoFields = {
   draft: z.boolean().optional(),
   updated: z.coerce.date().optional(),
   /** Newly drafted legal pages should stay true until an attorney reviews them. */
-  attorneyReview: z.boolean().optional(),
+  attorneyReview: z.union([z.boolean(), z.literal('pending')]).optional(),
 };
 
 const guides = defineCollection({

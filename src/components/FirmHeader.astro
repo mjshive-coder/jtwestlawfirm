@@ -30,14 +30,17 @@ import { site } from '~/data/site';
       </a>
       <details class="relative lg:hidden">
         <summary
-          class="cursor-pointer list-none rounded-md border border-[#283985] px-3 py-2 text-sm font-semibold text-[#283985]"
+          class="inline-flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-md border border-[#283985] px-3 py-2 text-sm font-semibold text-[#283985]"
         >
           Menu
         </summary>
         <div class="absolute right-0 mt-2 w-56 rounded-xl border border-[#e6e1e4] bg-white p-3 shadow-lg">
           {
             headerData.links.map((link) => (
-              <a class="block rounded-md px-3 py-2 text-[#1D233E] hover:bg-[#F3F4F6]" href={link.href}>
+              <a
+                class="flex min-h-11 items-center rounded-md px-3 py-2 text-[#1D233E] hover:bg-[#F3F4F6]"
+                href={link.href}
+              >
                 {link.text}
               </a>
             ))

@@ -1,19 +1,24 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
 import LatestArticles from '~/components/LatestArticles.astro';
 import { site } from '~/data/site';
 import lawyer from '~/assets/images/lawyer-on-laptop.png';
 
+const hero = await getImage({ src: lawyer, width: 390, format: 'webp' });
+const heroWide = await getImage({ src: lawyer, width: 720, format: 'webp' });
+
 const metadata = {
-  title: 'Probate and estate planning in North Idaho',
+  title: 'Probate and estate planning in Coeur d’Alene',
   ignoreTitleTemplate: true,
   description:
-    'J. West Law Firm helps families with probate in North Idaho and estate planning in Idaho and Texas. Call 888-413-2595.',
+    'Probate help in Coeur d’Alene and North Idaho, and estate planning in Idaho and Texas. J. West Law Firm. Call 888-413-2595.',
 };
 ---
 
 <Layout metadata={metadata}>
+  <link slot="head" rel="preload" as="image" href={hero.src} type="image/webp" media="(max-width: 767px)" />
+  <link slot="head" rel="preload" as="image" href={heroWide.src} type="image/webp" media="(min-width: 768px)" />
   <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
     <div>
       <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#283985]">{site.name}</p>
@@ -28,8 +33,8 @@ const metadata = {
       src={lawyer}
       alt="Attorney reviewing estate planning and probate documents"
       class="w-full rounded-2xl object-cover shadow-lg"
-      widths={[640, 1024]}
-      sizes="(min-width: 768px) 50vw, 100vw"
+      widths={[390, 720]}
+      sizes="(min-width: 768px) 36rem, 100vw"
       loading="eager"
       fetchpriority="high"
     />

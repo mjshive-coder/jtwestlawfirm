@@ -1,6 +1,6 @@
 ---
 title: Powers of attorney
-description: General information about financial powers of attorney for estate planning clients.
+description: "General information about financial powers of attorney for estate planning clients in Coeur d'Alene and Idaho."
 answer: A financial power of attorney lets you name someone you trust to handle money, property, and similar matters for you. A durable power of attorney is written to remain effective if you later cannot manage those affairs yourself.
 hub: estate-planning
 order: 3

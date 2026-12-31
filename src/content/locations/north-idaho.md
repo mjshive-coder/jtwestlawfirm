@@ -1,7 +1,7 @@
 ---
 title: North Idaho
 description: Probate and estate planning information for North Idaho communities, including Kootenai and Bonner counties.
-answer: The firm's probate work is focused on North Idaho. That includes Kootenai County communities such as Coeur d'Alene, Post Falls, Hayden, and Rathdrum, and nearby areas such as Sandpoint in Bonner County.
+answer: "The firm's probate work is focused on North Idaho. That includes Kootenai County communities such as Coeur d'Alene, Post Falls, Hayden, and Rathdrum, and nearby areas such as Sandpoint in Bonner County."
 region: North Idaho
 priority: 2
 attorneyReview: true

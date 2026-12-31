@@ -9,25 +9,31 @@ import { footerDisclaimer, officePublished, site } from '~/data/site';
       <p class="font-heading text-2xl text-[#283985]">{site.name}</p>
       <p class="mt-2 text-sm">{site.aka}</p>
       <p class="mt-4 text-sm">
-        <a class="underline" href={site.phoneHref}>{site.phone}</a><br />
-        <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="inline-flex min-h-11 items-center underline" href={site.phoneHref}>{site.phone}</a><br />
+        <a class="inline-flex min-h-11 items-center underline" href={`mailto:${site.email}`}>{site.email}</a>
       </p>
       <p class="mt-3 text-sm">Based in {site.base}. Serving Idaho, with estate planning also available in Texas.</p>
-      {
-        officePublished && (
-          <p class="mt-3 text-sm">
-            {site.office.street}
-            <br />
-            {site.office.city}, {site.office.region} {site.office.postalCode}
-            {site.office.hours && (
-              <>
-                <br />
-                {site.office.hours}
-              </>
-            )}
-          </p>
-        )
-      }
+      <p class="mt-3 text-sm">
+        Responsible attorney: {site.responsibleAttorney}
+        {
+          officePublished && (
+            <>
+              <br />
+              {site.office.street}
+              <br />
+              {site.office.city}, {site.office.region} {site.office.postalCode}
+            </>
+          )
+        }
+        {
+          officePublished && site.office.hours && (
+            <>
+              <br />
+              {site.office.hours}
+            </>
+          )
+        }
+      </p>
     </div>
     {
       footerData.links.map((group) => (
@@ -36,7 +42,7 @@ import { footerDisclaimer, officePublished, site } from '~/data/site';
           <ul class="mt-3 space-y-2 text-sm">
             {group.links.map((link) => (
               <li>
-                <a class="hover:underline" href={link.href}>
+                <a class="inline-flex min-h-11 items-center hover:underline" href={link.href}>
                   {link.text}
                 </a>
               </li>

@@ -1,6 +1,6 @@
 ---
 title: Health care directives and living wills
-description: General information about health care powers of attorney and directives to physicians.
+description: "General information about health care directives for estate planning clients in Coeur d'Alene and Idaho."
 answer: A health care directive lets you name someone to make medical decisions if you cannot, and a living will or directive to physicians records treatment wishes for serious medical situations. These documents apply during life. They do not distribute property at death.
 hub: estate-planning
 order: 4

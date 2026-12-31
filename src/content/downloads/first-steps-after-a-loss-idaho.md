@@ -1,7 +1,7 @@
 ---
 title: First steps after a loss in Idaho
-description: Request the Idaho first-steps checklist. The PDF will be posted after attorney review.
-answer: This page is the request form for a short Idaho checklist for families after a death. The downloadable PDF is not posted yet. The outline below is for attorney review and is not the finished checklist.
+description: "Request the Idaho first-steps checklist for families in Coeur d'Alene and North Idaho. The download stays closed until attorney approval."
+answer: This page is the request form for an Idaho checklist for families after a death. The PDF is stored for review, but the public download stays closed until the attorney approves it.
 file: /downloads/first-steps-after-a-loss-idaho.pdf
 ctaLabel: Request the checklist
 attorneyReview: true

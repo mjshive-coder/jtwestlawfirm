@@ -1,6 +1,7 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import { site } from '~/data/site';
 
 interface Props {
   title: string;
@@ -8,7 +9,7 @@ interface Props {
   href: string;
 }
 const { title, file, href } = Astro.props;
-const pdfReady = fs.existsSync(path.join(process.cwd(), 'public', file.replace(/^\//, '')));
+const pdfReady = site.checklistApproved && fs.existsSync(path.join(process.cwd(), 'public', file.replace(/^\//, '')));
 ---
 
 <aside class="rounded-2xl border border-[#d9d3d7] bg-white p-6">

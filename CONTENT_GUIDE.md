@@ -31,7 +31,7 @@ Optional on every collection:
 - `faq`: list of `{ q, a }` items. If present, the page emits FAQPage JSON-LD from that list
 - `draft`: if true, the page is not built
 - `updated`: date
-- `attorneyReview`: set true for newly drafted legal content until an attorney reviews it
+- `attorneyReview`: set `true` or `pending` for newly drafted legal content until an attorney reviews it. Scheduled articles use `pending`.
 
 Guides also require `hub`: `probate` or `estate-planning`. `order` is optional.
 
@@ -79,20 +79,37 @@ The firm logo is `src/assets/images/logo-letterhead.png`. Do not replace it with
 
 ## Office address
 
-`src/data/site.ts` has empty `office` fields. The footer and contact page hide the office block while those fields are empty.
+`src/data/site.ts` has empty `office` fields, including optional `latitude` and `longitude`. The footer, contact page, and Organization schema read those fields. While the street address is empty, the office block and schema address stay hidden. The footer still shows the responsible-attorney line: James West, J. West Law Firm, PLLC.
 
-TODO(client): add the real office street address and hours from the client before publishing a local address. Ethics rules may require a bona fide office address. Do not invent one.
+TODO(client): confirm the real office street address, hours, and map coordinates before filling them in. A content draft listed 2874 Red Cedar Ct, Coeur d'Alene, ID 83815 and 208-446-2058. Those values were not published because the firm has not confirmed them. The public phone remains 888-413-2595. Do not invent an address.
 
 ## Pages waiting for attorney review
 
-- `/probate/` and its child guides
+- `/probate/` and its child guides, including `/probate/does-a-will-avoid-probate/`
 - `/estate-planning/` and its child guides
-- `/locations/` pages
-- `/resources/` articles
-- `/resources/first-steps-after-a-loss-idaho/` and the unpublished checklist outline
+- `/locations/coeur-dalene/`
+- Held-back `/locations/boise/` draft
+- `/resources/` articles, including the 2027-01-04 and 2027-01-11 posts marked `attorneyReview: pending`
+- `/resources/first-steps-after-a-loss-idaho/` and the checklist PDF
 - `/faq/`
 - `/privacy/`
 - `/disclaimer/`
+
+### Removed or softened before publication
+
+- Filing-fee amounts and e-filing claims were not published. Pages say fees can change and should be confirmed with the clerk.
+- Newspaper publication-cost ranges were not published.
+- Small-estate notarization was not stated as required or not required. The page says to sign the affidavit as required.
+- Local clerk processing-time ranges were not published.
+- Transfer-on-death deed bill status was softened. The page says not to assume a TOD deed is available in Idaho.
+- The 2027 federal estate-tax exclusion dollar amount was removed.
+- The unconfirmed office address and 208-446-2058 phone were not published on site pages.
+- A claim that the firm serves specific additional North Idaho counties was not expanded beyond the existing North Idaho description.
+- Boise courthouse details remain only in the unpublished draft and should be rechecked before that page goes live.
+
+## PDF
+
+The checklist PDF is stored, but the public call to action stays in request mode while `checklistApproved` is false.
 
 ## Weekly article workflow
 
@@ -121,7 +138,7 @@ answer: Answer-first paragraph shown under the title.
 publishDate: 2027-01-07
 category: probate
 draft: false
-attorneyReview: true
+attorneyReview: pending
 faq:
   - q: A question a reader would ask
     a: A short general answer. This list generates FAQPage schema.
@@ -154,12 +171,45 @@ Images are optional. If used, set `image` and `imageAlt`. Store files in `src/as
 
 ### Topic backlog
 
-The Idaho Probate Content Bot will supply a content calendar. Do not invent a full topic list in the repository. Launch articles are only the modest migrated set.
+Weeks 1 and 2 are in the articles collection with future publish dates. The attorney must review them before those dates. Weeks 3–12 are titles and dates only:
+
+| Date       | Title                                                                             |
+| ---------- | --------------------------------------------------------------------------------- |
+| 2027-01-18 | How Much Does Probate Cost in Idaho? What Drives the Cost                         |
+| 2027-01-25 | Filing Taxes After a Death in Idaho: The Final Return and Estate Income Tax       |
+| 2027-02-01 | Does Idaho Have an Estate Tax or Inheritance Tax?                                 |
+| 2027-02-08 | Personal Representative Duties in Idaho: A Checklist (Including Out-of-State PRs) |
+| 2027-02-15 | Why Idaho's Small Estate Affidavit Can't Transfer a House                         |
+| 2027-02-22 | Surviving Spouse Options in Idaho: Community Property and Summary Administration  |
+| 2027-03-01 | Spring Cleaning for Your Paperwork: Building an Estate Document Folder            |
+| 2027-03-08 | Died Owning North Idaho Property but Lived Elsewhere? Ancillary Probate in Idaho  |
+| 2027-03-15 | Lake and Cabin Property in North Idaho: How Vacation Homes Pass to Heirs          |
+| 2027-03-22 | Starting the Estate Conversation With Family Before Easter                        |
+
+## For content contributors
+
+The content writer's files use a different collection and root-level URLs. Map them into this site as follows. Do not publish their `/<slug>/` paths.
+
+| Their field                          | Our field                                                                                               |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| `title`                              | `title`                                                                                                 |
+| `metaDescription`                    | `description`                                                                                           |
+| `metaTitle`                          | Use as the page title only if it fits our title style                                                   |
+| `slug`                               | Filename slug. Guides live under `/probate/` or `/estate-planning/`. Articles live under `/resources/`. |
+| `faqs[].question` / `faqs[].answer`  | `faq[].q` / `faq[].a`                                                                                   |
+| `pubDate`                            | `publishDate`                                                                                           |
+| `draft`                              | `draft`                                                                                                 |
+| `reviewedBy`                         | `attorneyReview: pending` until review                                                                  |
+| `county`, `city`, `judicialDistrict` | Location frontmatter `region`, plus body text                                                           |
+| `sources`                            | Keep for editorial reference. Not required on the page.                                                 |
+| `responsibleAttorney`                | Do not paste into the body. The footer line comes from `src/data/site.ts`.                              |
+
+Their internal links such as `/idaho-small-estate-affidavit/` must be rewritten to our URLs. `public/_redirects` also maps those old slugs.
+
+## Checklist flag
+
+`public/downloads/first-steps-after-a-loss-idaho.pdf` is in the repository. `checklistApproved` in `src/data/site.ts` is `false`, so the site still says to request the checklist. Set the flag to `true` only after attorney approval. The stored PDF still contains the unconfirmed street address and local phone from the content draft, so review the file before opening the download.
 
 ## Held-back location pages
 
 `/locations/coeur-dalene/` is the launch location page. Draft files remain for North Idaho, Boise, Idaho Falls, and Texas so they can be published later with fuller local content. Do not publish thin doorway pages.
-
-## PDF
-
-`public/downloads/first-steps-after-a-loss-idaho.pdf` is intentionally absent. Until that file exists, the download CTA says to request the checklist.

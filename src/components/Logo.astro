@@ -1,5 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import logo from '~/assets/images/logo-letterhead.png';
 ---
 
-<img src={logo.src} alt="J. West Law Firm, PLLC" width="280" height="64" class="h-9 w-auto sm:h-12 md:h-14" />
+<Image
+  src={logo}
+  alt="J. West Law Firm, PLLC"
+  width={280}
+  height={64}
+  widths={[160, 280]}
+  sizes="(min-width: 640px) 220px, 140px"
+  class="h-9 w-auto sm:h-12 md:h-14"
+  loading="eager"
+/>

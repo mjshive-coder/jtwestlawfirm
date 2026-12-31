@@ -1,6 +1,6 @@
 ---
-title: Wills
-description: General information about wills for Idaho estate planning, including signing formalities.
+title: Wills and Idaho estate planning
+description: "General information about wills for estate planning clients in Coeur d'Alene and Idaho."
 answer: A will is a written document that says how probate property should be distributed at death and who should serve as personal representative. In Idaho, a typical witnessed will must be signed by the person making it and by at least two witnesses.
 hub: estate-planning
 order: 1

@@ -1,6 +1,6 @@
 ---
 title: Revocable living trusts
-description: General information about revocable living trusts for Idaho and Texas estate planning.
+description: "General information about revocable living trusts for estate planning clients in Coeur d'Alene, Idaho, and Texas."
 answer: A revocable living trust is an agreement that lets you manage property during life and direct what happens to trust property at death. You can usually change or revoke it while you are able. It controls only assets that are transferred to the trust or paid to it.
 hub: estate-planning
 order: 2
