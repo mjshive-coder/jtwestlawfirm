@@ -81,39 +81,8 @@ export const legacyPages: LegacyPage[] = [
     paragraphs: [
       'Are you tired of all the legal jargon and complicated paperwork that comes with estate planning? Look no further! Our estate planning service is here to make the process easy and stress-free. Whether you’re looking to create a will, establish a trust, or designate power of attorney, we’ve got you covered. Our team of friendly and knowledgeable experts will guide you through every step of the way, breaking down complex concepts into simple terms that you can easily understand. We’ll work closely with you to ensure that your wishes are properly documented and legally binding, giving you peace of mind knowing that your assets and loved ones will be taken care of when you’re no longer around. Don’t delay any longer, let us help you protect your legacy today!',
       'Let’s face it, no one likes thinking about what will happen after they’re gone. But estate planning is a crucial step in ensuring that your loved ones are provided for and your assets are distributed according to your wishes. That’s why we’ve made it our mission to make the whole process as painless as possible. With our informal and approachable style, you’ll feel like you’re chatting with a trusted friend rather than dealing with a stuffy lawyer. We’ll take the time to understand your unique circumstances and tailor a plan that suits your needs. Plus, we’ll be there for you every step of the way, answering any questions and providing guidance whenever you need it. So why wait? Take control of your future and secure your family’s financial well-being with our estate planning service.',
-    ],
-  },
-  {
-    slug: 'your-future-your-loved-ones-protected-2',
-    title: 'Your Future, Your Loved Ones: Protected',
-    description: 'Wills and trusts information from J. West Law Firm, PLLC.',
-    paragraphs: [
       'Hey there! We know that talking about wills and trusts can feel a bit overwhelming and maybe even a little bit morbid, but trust us, it’s an important step to ensure your loved ones are taken care of when you’re no longer around. Our team of friendly and approachable experts are here to guide you through the process and make it as painless as possible. Whether you need help drafting a will or setting up a trust, we’ve got you covered.',
       'With our wills and trusts service, we’ll take the time to listen to your needs and understand your unique situation. We’ll then work closely with you to create a personalized plan that aligns with your wishes and protects your assets. Our informal approach means you can feel comfortable asking any questions you may have, and we’ll explain everything in simple, jargon-free language. So, don’t put it off any longer – let us help you take care of the future today!',
     ],
-  },
-  {
-    slug: 'about-3',
-    title: 'About',
-    description: 'About J. West Law Firm, PLLC.',
-    paragraphs: [
-      'Our vision',
-      'Our vision is to make estate planning and probate services accessible and stress-free for every client. We aim to provide personalized solutions that cater to each client’s unique needs and goals. With our expertise and compassionate approach, we strive to empower individuals and families to protect their assets, secure their legacies, and ensure peace of mind for generations to come.',
-      'info@JWestLawFirm.com',
-      'Brief firm history',
-      'Licensed to practice law in Texas, Oklahoma, and Idaho, James West, the principal of J. West Law Firm, PLLC, began practicing estate law in Amarillo, Texas, in 2002. James enjoys practicing law that matters and fishing when time allows.',
-    ],
-  },
-  {
-    slug: 'hello-world',
-    title: 'Hello world!',
-    description: 'WordPress default post published on jwestlawfirm.com.',
-    paragraphs: ['Welcome to WordPress. This is your first post. Edit or delete it, then start writing!'],
-  },
-  {
-    slug: 'hello-world-2',
-    title: 'Hello world!',
-    description: 'WordPress default post published on jwestlawfirm.com.',
-    paragraphs: ['Welcome to WordPress. This is your first post. Edit or delete it, then start writing!'],
   },
 ];

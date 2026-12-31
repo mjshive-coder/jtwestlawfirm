@@ -2,10 +2,10 @@
   "name": "jwestlawfirm",
   "compatibility_date": "2026-09-01",
   "build": {
-    "command": "npm run build"
+    "command": "npm run build",
   },
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "not_found_handling": "404-page",
+  },
 }

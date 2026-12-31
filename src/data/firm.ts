@@ -24,12 +24,5 @@ export const legalServiceSchema = {
     name: 'James West',
     jobTitle: 'Attorney',
   },
-  knowsAbout: [
-    'Estate Planning',
-    'Probate',
-    'Power of Attorney',
-    'Guardianship',
-    'Conservatorship',
-    'Adoption',
-  ],
+  knowsAbout: ['Estate Planning', 'Probate', 'Power of Attorney', 'Guardianship', 'Conservatorship', 'Adoption'],
 };

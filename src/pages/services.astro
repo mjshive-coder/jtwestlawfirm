@@ -63,7 +63,10 @@ const sections = [
     <nav class="mt-6 flex flex-wrap gap-2" aria-label="Practice areas">
       {
         sections.map((section) => (
-          <a class="rounded-full bg-white px-3 py-1 text-sm text-primary border border-gray-200" href={`#${section.id}`}>
+          <a
+            class="rounded-full bg-white px-3 py-1 text-sm text-primary border border-gray-200"
+            href={`#${section.id}`}
+          >
             {section.title}
           </a>
         ))
