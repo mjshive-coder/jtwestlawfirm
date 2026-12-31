@@ -1,0 +1,51 @@
+---
+import { render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import ContentArticle from '~/components/ContentArticle.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { faqSchema } from '~/utils/schema';
+import { articleSlug, categoryLabels, getPublishedArticles } from '~/utils/articles';
+import { site } from '~/data/site';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((entry) => ({ params: { slug: articleSlug(entry.id) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const faq = faqSchema(entry.data.faq);
+const slug = articleSlug(entry.id);
+const crumbs = [{ name: 'Resources', href: '/resources/' }, { name: entry.data.title }];
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.publishDate.toISOString(),
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@id': `${site.url}/#legalservice` },
+  mainEntityOfPage: `${site.url}/resources/${slug}/`,
+};
+---
+
+<Layout metadata={{ title: entry.data.title, description: entry.data.description }} breadcrumbs={crumbs}>
+  <StructuredData slot="head" schema={faq ? [articleSchema, faq] : articleSchema} />
+  <p class="mx-auto max-w-3xl px-4 pt-8 text-sm text-[#4D4D4D] sm:px-6">
+    <a class="underline" href={`/resources/category/${entry.data.category}/`}>{categoryLabels[entry.data.category]}</a>
+    ·
+    <time datetime={entry.data.publishDate.toISOString()}>
+      {
+        entry.data.publishDate.toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          timeZone: 'UTC',
+        })
+      }
+    </time>
+  </p>
+  <ContentArticle title={entry.data.title} answer={entry.data.answer} breadcrumbs={crumbs} faq={entry.data.faq}>
+    <Content />
+  </ContentArticle>
+</Layout>

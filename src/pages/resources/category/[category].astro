@@ -1,0 +1,60 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import {
+  articleCategories,
+  articlePath,
+  categoryLabels,
+  getPublishedArticles,
+  type ArticleCategory,
+} from '~/utils/articles';
+
+export function getStaticPaths() {
+  return articleCategories.map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category as ArticleCategory;
+const articles = (await getPublishedArticles()).filter((article) => article.data.category === category);
+const label = categoryLabels[category];
+const crumbs = [{ name: 'Resources', href: '/resources/' }, { name: label }];
+---
+
+<Layout
+  metadata={{
+    title: `${label} articles`,
+    description: `Articles about ${label.toLowerCase()} from J. West Law Firm.`,
+  }}
+  breadcrumbs={crumbs}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985] md:text-5xl">{label} articles</h1>
+    <p class="mt-4">
+      <a class="underline" href="/resources/">All articles</a>
+    </p>
+    <div class="mt-8 space-y-4">
+      {
+        articles.length === 0 ? (
+          <p>No articles in this category yet.</p>
+        ) : (
+          articles.map((article) => (
+            <a class="block rounded-2xl bg-white p-6 shadow-sm" href={articlePath(article)}>
+              <p class="text-sm text-[#4D4D4D]">
+                <time datetime={article.data.publishDate.toISOString()}>
+                  {article.data.publishDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    timeZone: 'UTC',
+                  })}
+                </time>
+              </p>
+              <h2 class="mt-2 text-xl font-semibold text-[#1D233E]">{article.data.title}</h2>
+              <p class="mt-2">{article.data.excerpt}</p>
+            </a>
+          ))
+        )
+      }
+    </div>
+  </section>
+</Layout>

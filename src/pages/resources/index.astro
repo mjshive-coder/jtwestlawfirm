@@ -1,0 +1,71 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import DownloadCta from '~/components/DownloadCta.astro';
+import { articleCategories, articlePath, categoryLabels, getPublishedArticles } from '~/utils/articles';
+
+const articles = await getPublishedArticles();
+---
+
+<Layout
+  metadata={{
+    title: 'Articles and resources',
+    description: 'Articles on Idaho probate and estate planning, plus the FAQ and first-steps checklist request.',
+  }}
+  breadcrumbs={[{ name: 'Resources' }]}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Resources' }]} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985] md:text-5xl">Articles</h1>
+    <p class="mt-5 text-lg leading-relaxed">
+      New articles are added over time. Start here, or use the FAQ and practice guides.
+    </p>
+    <p class="mt-3 text-sm">
+      <a class="underline" href="/rss.xml">RSS feed</a>
+      · <a class="underline" href="/faq/">FAQ</a>
+      · <a class="underline" href="/probate/">Probate guides</a>
+      · <a class="underline" href="/estate-planning/">Estate planning</a>
+    </p>
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Article categories">
+      <a class="rounded-full bg-[#283985] px-3 py-1 text-sm font-semibold text-white" href="/resources/">All</a>
+      {
+        articleCategories.map((category) => (
+          <a
+            class="rounded-full border border-[#283985] px-3 py-1 text-sm font-semibold text-[#283985]"
+            href={`/resources/category/${category}/`}
+          >
+            {categoryLabels[category]}
+          </a>
+        ))
+      }
+    </nav>
+    <div class="mt-8 space-y-4">
+      {
+        articles.map((article) => (
+          <a class="block rounded-2xl bg-white p-6 shadow-sm" href={articlePath(article)}>
+            <p class="text-xs font-semibold uppercase tracking-wide text-[#3E52AC]">
+              {categoryLabels[article.data.category]}·
+              <time datetime={article.data.publishDate.toISOString()}>
+                {article.data.publishDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                })}
+              </time>
+            </p>
+            <h2 class="mt-2 text-xl font-semibold text-[#1D233E]">{article.data.title}</h2>
+            <p class="mt-2">{article.data.excerpt}</p>
+          </a>
+        ))
+      }
+    </div>
+    <div class="mt-10">
+      <DownloadCta
+        title="First steps after a loss in Idaho"
+        file="/downloads/first-steps-after-a-loss-idaho.pdf"
+        href="/resources/first-steps-after-a-loss-idaho/"
+      />
+    </div>
+  </section>
+</Layout>
