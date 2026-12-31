@@ -1,0 +1,27 @@
+---
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import FaqList from '~/components/FaqList.astro';
+
+interface Props {
+  title: string;
+  answer?: string;
+  breadcrumbs: { name: string; href?: string }[];
+  faq?: { q: string; a: string }[];
+}
+const { title, answer, breadcrumbs, faq = [] } = Astro.props;
+---
+
+<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+  <Breadcrumbs items={breadcrumbs} />
+  <h1 class="mt-4 font-heading text-4xl text-[#283985] md:text-5xl">{title}</h1>
+  {answer && <p class="mt-5 text-lg leading-relaxed text-[#1D233E]">{answer}</p>}
+  <div
+    class="prose prose-lg mt-8 max-w-none prose-headings:font-heading prose-headings:text-[#283985] prose-a:text-[#283985]"
+  >
+    <slot />
+  </div>
+  <FaqList items={faq} />
+  <p class="mt-8 text-sm text-[#4D4D4D]">
+    This page is general information, not legal advice. Rules can vary with the facts and the state involved.
+  </p>
+</article>

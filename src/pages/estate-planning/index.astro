@@ -1,0 +1,29 @@
+---
+import { getEntry, render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import ContentArticle from '~/components/ContentArticle.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import LatestArticles from '~/components/LatestArticles.astro';
+import { faqSchema } from '~/utils/schema';
+
+const entry = await getEntry('guides', 'estate-planning');
+if (!entry) throw new Error('Missing estate planning hub');
+const { Content } = await render(entry);
+const schema = faqSchema(entry.data.faq);
+---
+
+<Layout
+  metadata={{ title: entry.data.title, description: entry.data.description }}
+  breadcrumbs={[{ name: 'Estate planning' }]}
+>
+  {schema && <StructuredData slot="head" schema={schema} />}
+  <ContentArticle
+    title={entry.data.title}
+    answer={entry.data.answer}
+    breadcrumbs={[{ name: 'Estate planning' }]}
+    faq={entry.data.faq}
+  >
+    <Content />
+  </ContentArticle>
+  <LatestArticles />
+</Layout>

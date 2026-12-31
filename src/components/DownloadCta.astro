@@ -1,0 +1,32 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  title: string;
+  file: string;
+  href: string;
+}
+const { title, file, href } = Astro.props;
+const pdfReady = fs.existsSync(path.join(process.cwd(), 'public', file.replace(/^\//, '')));
+---
+
+<aside class="rounded-2xl border border-[#d9d3d7] bg-white p-6">
+  <h2 class="font-heading text-2xl text-[#283985]">{title}</h2>
+  {
+    pdfReady ? (
+      <p class="mt-3">
+        <a class="font-semibold text-[#283985] underline" href={file}>
+          Download the Idaho checklist (PDF)
+        </a>
+      </p>
+    ) : (
+      <p class="mt-3 leading-relaxed">
+        The printable checklist is being prepared for attorney review. Request the checklist and the firm can follow up.
+      </p>
+    )
+  }
+  <a class="mt-4 inline-flex rounded-full bg-[#283985] px-4 py-2 font-semibold text-white" href={href}>
+    {pdfReady ? 'Open the checklist page' : 'Request the checklist'}
+  </a>
+</aside>

@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+
+const locations = (await getCollection('locations', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.priority - b.data.priority
+);
+---
+
+<Layout
+  metadata={{
+    title: 'Locations',
+    description: 'Probate and estate planning help from the firm’s base in Coeur d’Alene and Kootenai County, Idaho.',
+  }}
+  breadcrumbs={[{ name: 'Locations' }]}
+>
+  <section class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Locations' }]} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985] md:text-5xl">Where the firm helps</h1>
+    <p class="mt-5 text-lg leading-relaxed">
+      The practice is based in Coeur d’Alene. The published location page covers Kootenai County. Probate help is
+      focused on North Idaho. Estate planning is available for Idaho clients and also in Texas. Call the firm about a
+      matter outside Kootenai County.
+    </p>
+    <div class="mt-8 grid gap-4">
+      {
+        locations.map((location) => (
+          <a class="rounded-2xl bg-white p-6 shadow-sm hover:shadow-md" href={`/locations/${location.id}/`}>
+            <h2 class="font-heading text-2xl text-[#283985]">{location.data.title}</h2>
+            <p class="mt-2 leading-relaxed">{location.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>

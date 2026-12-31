@@ -2,72 +2,62 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
-const metadataDefinition = () =>
-  z
-    .object({
-      title: z.string().optional(),
-      ignoreTitleTemplate: z.boolean().optional(),
+const faqItem = z.object({
+  q: z.string(),
+  a: z.string(),
+});
 
-      canonical: z.url().optional(),
+const seoFields = {
+  title: z.string(),
+  description: z.string(),
+  /** Short answer-first paragraph shown at the top of the page. */
+  answer: z.string().optional(),
+  faq: z.array(faqItem).optional(),
+  draft: z.boolean().optional(),
+  updated: z.coerce.date().optional(),
+  /** Newly drafted legal pages should stay true until an attorney reviews them. */
+  attorneyReview: z.boolean().optional(),
+};
 
-      robots: z
-        .object({
-          index: z.boolean().optional(),
-          follow: z.boolean().optional(),
-        })
-        .optional(),
-
-      description: z.string().optional(),
-
-      openGraph: z
-        .object({
-          url: z.string().optional(),
-          siteName: z.string().optional(),
-          images: z
-            .array(
-              z.object({
-                url: z.string(),
-                width: z.number().optional(),
-                height: z.number().optional(),
-              })
-            )
-            .optional(),
-          locale: z.string().optional(),
-          type: z.string().optional(),
-        })
-        .optional(),
-
-      twitter: z
-        .object({
-          handle: z.string().optional(),
-          site: z.string().optional(),
-          cardType: z.string().optional(),
-        })
-        .optional(),
-    })
-    .optional();
-
-const postCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
   schema: z.object({
-    publishDate: z.date().optional(),
-    updateDate: z.date().optional(),
-    draft: z.boolean().optional(),
-
-    title: z.string(),
-    excerpt: z.string().optional(),
-    image: z.string().optional(),
-    /** Alternative text for the cover image. Leave empty for decorative stock photos. */
-    imageAlt: z.string().optional(),
-
-    category: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    author: z.string().optional(),
-
-    metadata: metadataDefinition(),
+    ...seoFields,
+    hub: z.enum(['probate', 'estate-planning']),
+    order: z.number().optional(),
   }),
 });
 
-export const collections = {
-  post: postCollection,
-};
+const locations = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/locations' }),
+  schema: z.object({
+    ...seoFields,
+    region: z.string(),
+    priority: z.number(),
+    courthouse: z.string().optional(),
+  }),
+});
+
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z.object({
+    ...seoFields,
+    publishDate: z.coerce.date(),
+    category: z.enum(['probate', 'estate-planning', 'after-a-loss']),
+    excerpt: z.string(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+  }),
+});
+
+const downloads = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/downloads' }),
+  schema: z.object({
+    ...seoFields,
+    /** Path under public/, for example /downloads/first-steps-after-a-loss-idaho.pdf */
+    file: z.string(),
+    ctaLabel: z.string().optional(),
+  }),
+});
+
+export const collections = { guides, locations, articles, downloads };

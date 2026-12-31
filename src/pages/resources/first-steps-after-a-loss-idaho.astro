@@ -1,0 +1,66 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getEntry, render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import ContentArticle from '~/components/ContentArticle.astro';
+import { formDisclaimer, site } from '~/data/site';
+
+const entry = await getEntry('downloads', 'first-steps-after-a-loss-idaho');
+if (!entry) throw new Error('Missing download entry');
+const { Content } = await render(entry);
+const pdfReady = fs.existsSync(path.join(process.cwd(), 'public', entry.data.file.replace(/^\//, '')));
+const crumbs = [{ name: 'Resources', href: '/resources/' }, { name: entry.data.title }];
+---
+
+<Layout metadata={{ title: entry.data.title, description: entry.data.description }} breadcrumbs={crumbs}>
+  <ContentArticle title={entry.data.title} answer={entry.data.answer} breadcrumbs={crumbs}>
+    <Content />
+  </ContentArticle>
+  <section class="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
+    {
+      pdfReady ? (
+        <p class="mb-6">
+          <a class="font-semibold text-[#283985] underline" href={entry.data.file}>
+            Download the checklist PDF
+          </a>
+        </p>
+      ) : (
+        <p class="mb-6 leading-relaxed">
+          Request the checklist. The PDF is not posted yet, and the firm can follow up after review.
+        </p>
+      )
+    }
+    <form class="rounded-2xl bg-white p-6 shadow-sm" action={`https://formsubmit.co/${site.email}`} method="POST">
+      <input type="hidden" name="_subject" value="Request: Idaho first-steps checklist" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
+      <label class="block text-sm font-medium" for="name">Name</label>
+      <input
+        class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
+        id="name"
+        name="name"
+        type="text"
+        required
+      />
+      <label class="block text-sm font-medium" for="email">Email</label>
+      <input
+        class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
+        id="email"
+        name="email"
+        type="email"
+        required
+      />
+      <label class="block text-sm font-medium" for="message">What do you need?</label>
+      <textarea
+        class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
+        id="message"
+        name="message"
+        rows="4"></textarea>
+      <p class="mb-4 text-sm leading-relaxed">{formDisclaimer}</p>
+      <button class="rounded-full bg-[#283985] px-5 py-3 font-semibold text-white" type="submit"
+        >Request the checklist</button
+      >
+    </form>
+  </section>
+</Layout>

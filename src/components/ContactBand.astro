@@ -1,0 +1,19 @@
+---
+import { site } from '~/data/site';
+---
+
+<section class="bg-[#1D233E] text-white">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+    <div>
+      <h2 class="font-heading text-3xl">Talk with the firm</h2>
+      <p class="mt-2 max-w-2xl text-white/90">
+        Call {site.phone} or send a note. We help with probate in North Idaho and estate planning in Idaho and Texas.
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="rounded-full bg-white px-5 py-3 font-semibold text-[#1D233E]" href={site.phoneHref}>Call {site.phone}</a
+      >
+      <a class="rounded-full border border-white px-5 py-3 font-semibold text-white" href="/contact/">Contact</a>
+    </div>
+  </div>
+</section>

@@ -18,6 +18,7 @@ import Intersect from '~/components/common/Intersect.astro';
 import { ClientRouter } from 'astro:transitions';
 
 import type { MetaData as MetaDataType } from '~/types';
+import { legalServiceSchema } from '~/data/firm';
 
 export interface Props {
   metadata?: MetaDataType;
@@ -39,6 +40,7 @@ const { language, textDirection } = I18N;
     <Metadata {...metadata} />
     <SiteVerification />
     <Analytics />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(legalServiceSchema)} />
 
     <!-- Comment the line below to disable View Transitions -->
     <ClientRouter fallback="swap" />

@@ -1,0 +1,65 @@
+---
+import { footerData } from '~/navigation';
+import { footerDisclaimer, officePublished, site } from '~/data/site';
+---
+
+<footer class="border-t border-[#e6e1e4] bg-white">
+  <div class="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
+    <div>
+      <p class="font-heading text-2xl text-[#283985]">{site.name}</p>
+      <p class="mt-2 text-sm">{site.aka}</p>
+      <p class="mt-4 text-sm">
+        <a class="underline" href={site.phoneHref}>{site.phone}</a><br />
+        <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p class="mt-3 text-sm">Based in {site.base}. Serving Idaho, with estate planning also available in Texas.</p>
+      {
+        officePublished && (
+          <p class="mt-3 text-sm">
+            {site.office.street}
+            <br />
+            {site.office.city}, {site.office.region} {site.office.postalCode}
+            {site.office.hours && (
+              <>
+                <br />
+                {site.office.hours}
+              </>
+            )}
+          </p>
+        )
+      }
+    </div>
+    {
+      footerData.links.map((group) => (
+        <div>
+          <p class="font-semibold text-[#1D233E]">{group.title}</p>
+          <ul class="mt-3 space-y-2 text-sm">
+            {group.links.map((link) => (
+              <li>
+                <a class="hover:underline" href={link.href}>
+                  {link.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="border-t border-[#e6e1e4]">
+    <div
+      class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-sm text-[#4D4D4D] sm:px-6 md:flex-row md:justify-between"
+    >
+      <p>{footerDisclaimer}</p>
+      <p class="flex gap-4">
+        {
+          footerData.secondaryLinks.map((link) => (
+            <a class="underline" href={link.href}>
+              {link.text}
+            </a>
+          ))
+        }
+      </p>
+    </div>
+  </div>
+</footer>

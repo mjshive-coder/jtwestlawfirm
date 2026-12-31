@@ -10,7 +10,7 @@ metadata:
   title:
     default: J. West Law Firm, PLLC
     template: '%s — J. West Law Firm, PLLC'
-  description: 'Personalized estate planning in Idaho, Texas, and Oklahoma, and compassionate probate services in North Idaho. Call 888-413-2595.'
+  description: "Probate help in North Idaho and estate planning in Idaho and Texas. J. West Law Firm, Coeur d'Alene. Call 888-413-2595."
   robots:
     index: true
     follow: true

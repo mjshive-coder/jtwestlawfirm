@@ -1,22 +1,11 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { getHomePermalink } from '~/utils/permalinks';
-
-const title = `Error 404`;
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-8 font-bold text-9xl">
-          <span class="sr-only">Error</span>
-          <span class="text-primary">404</span>
-        </h2>
-        <p class="text-3xl font-semibold md:text-3xl">Sorry, we couldn't find this page.</p>
-        <p class="mt-4 mb-8 text-lg text-muted">Return to the J. West Law Firm homepage or call 888-413-2595.</p>
-        <a href={getHomePermalink()} class="btn-primary">Back to homepage</a>
-      </div>
-    </div>
+<Layout metadata={{ title: 'Page not found' }}>
+  <section class="mx-auto max-w-xl px-4 py-20 text-center">
+    <h1 class="font-heading text-4xl text-[#283985]">Page not found</h1>
+    <p class="mt-4">The page you requested is not on this site.</p>
+    <a class="mt-6 inline-flex rounded-full bg-[#283985] px-5 py-3 font-semibold text-white" href="/">Back to home</a>
   </section>
 </Layout>

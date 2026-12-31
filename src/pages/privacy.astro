@@ -1,0 +1,34 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { site } from '~/data/site';
+---
+
+<Layout
+  metadata={{
+    title: 'Privacy policy',
+    description: 'Draft privacy policy for the J. West Law Firm website. Marked for attorney review.',
+  }}
+  breadcrumbs={[{ name: 'Privacy' }]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Privacy' }]} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985]">Privacy policy</h1>
+    <p class="mt-4 text-sm">Draft for attorney review. This is not a finished privacy policy.</p>
+    <p class="mt-4 leading-relaxed">
+      This website is operated for {site.name}. If you call, email, or submit a form, the firm receives the information
+      you choose to send, such as your name, email address, phone number, and message.
+    </p>
+    <p class="mt-4 leading-relaxed">
+      Form submissions are delivered to {site.email} through FormSubmit. Do not send confidential information through the
+      website form.
+    </p>
+    <p class="mt-4 leading-relaxed">
+      The site may use standard hosting logs. It does not currently describe a separate advertising or analytics
+      program.
+    </p>
+    <p class="mt-4 leading-relaxed">
+      Questions about this draft can be sent to {site.email} or by calling {site.phone}.
+    </p>
+  </article>
+</Layout>

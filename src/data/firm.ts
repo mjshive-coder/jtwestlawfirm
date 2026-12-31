@@ -1,28 +1,31 @@
+import { site } from './site';
+
 export const firm = {
-  name: 'J. West Law Firm, PLLC',
-  phone: '888-413-2595',
-  phoneHref: 'tel:888-413-2595',
-  email: 'info@JWestLawFirm.com',
-  url: 'https://www.jwestlawfirm.com',
-  attorney: 'James West',
-  areaServed: ['Idaho', 'Texas', 'Oklahoma', 'North Idaho', 'Kootenai County'],
+  name: site.name,
+  phone: site.phone,
+  phoneHref: site.phoneHref,
+  email: site.email,
+  url: site.url,
+  attorney: site.attorney,
+  areaServed: ['North Idaho', 'Kootenai County', 'Idaho', 'Texas'],
 };
 
 export const legalServiceSchema = {
   '@context': 'https://schema.org',
   '@type': ['LegalService', 'Attorney'],
-  '@id': 'https://www.jwestlawfirm.com/#legalservice',
-  name: firm.name,
-  url: firm.url,
-  telephone: firm.phone,
-  email: firm.email,
-  image: 'https://www.jwestlawfirm.com/images/letterhead.jpg',
-  logo: 'https://www.jwestlawfirm.com/images/logo.png',
+  '@id': `${site.url}/#legalservice`,
+  name: site.name,
+  alternateName: site.aka,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: `${site.url}/images/letterhead.jpg`,
+  logo: `${site.url}/images/logo-letterhead.png`,
   areaServed: firm.areaServed.map((name) => ({ '@type': 'AdministrativeArea', name })),
   founder: {
     '@type': 'Person',
-    name: 'James West',
+    name: site.attorney,
     jobTitle: 'Attorney',
   },
-  knowsAbout: ['Estate Planning', 'Probate', 'Power of Attorney', 'Guardianship', 'Conservatorship', 'Adoption'],
+  knowsAbout: ['Estate Planning', 'Probate', 'Power of Attorney', 'Health Care Directives'],
 };

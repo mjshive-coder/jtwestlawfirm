@@ -1,0 +1,29 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+---
+
+<Layout
+  metadata={{
+    title: 'Disclaimer',
+    description: 'Draft legal disclaimer for the J. West Law Firm website. Marked for attorney review.',
+  }}
+  breadcrumbs={[{ name: 'Disclaimer' }]}
+>
+  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Disclaimer' }]} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985]">Disclaimer</h1>
+    <p class="mt-4 text-sm">Draft for attorney review.</p>
+    <p class="mt-4 leading-relaxed">
+      Attorney advertising. The information on this website is general and is not legal advice. It is not a substitute
+      for advice about your own situation.
+    </p>
+    <p class="mt-4 leading-relaxed">
+      Contacting the firm, including by phone, email, or a website form, does not create an attorney-client
+      relationship. Please do not send confidential information until the firm has agreed in writing to represent you.
+    </p>
+    <p class="mt-4 leading-relaxed">
+      Laws change, and results depend on the facts. Nothing on this site is a guarantee of any outcome.
+    </p>
+  </article>
+</Layout>

@@ -1,18 +1,16 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
-import StructuredData from '~/components/common/StructuredData.astro';
-import { legalServiceSchema } from '~/data/firm';
 import headshot from '~/assets/images/james-west.jpg';
 
 const metadata = {
   title: 'About',
   description:
-    'James West, principal of J. West Law Firm, PLLC, is licensed in Idaho, Texas, and Oklahoma and assists families with estate planning and probate.',
+    "James West, principal of J. West Law Firm, PLLC, is licensed in Idaho and Texas. The firm is based in Coeur d'Alene and assists with estate planning and North Idaho probate.",
 };
 ---
 
 <Layout metadata={metadata}>
-  <StructuredData slot="head" schema={legalServiceSchema} />
   <section class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16">
     <h1 class="text-4xl md:text-5xl font-heading text-heading">Let Us Help You Find Your Way</h1>
 
@@ -63,12 +61,12 @@ const metadata = {
     </div>
 
     <div class="mt-12 grid md:grid-cols-[240px_1fr] gap-8 items-start rounded-xl bg-white p-6 md:p-8 shadow-sm">
-      <img
-        src={headshot.src}
+      <Image
+        src={headshot}
         alt="James West, principal of J. West Law Firm, PLLC"
         class="w-full rounded-lg object-cover"
-        width="665"
-        height="688"
+        widths={[240, 480]}
+        sizes="240px"
       />
       <div>
         <h2 class="text-2xl font-heading text-heading">A Bit More About Us</h2>

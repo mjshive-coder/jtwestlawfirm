@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+import ContentArticle from '~/components/ContentArticle.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { faqSchema } from '~/utils/schema';
+
+export async function getStaticPaths() {
+  const guides = await getCollection(
+    'guides',
+    ({ data, id }) => data.hub === 'estate-planning' && id !== 'estate-planning' && !data.draft
+  );
+  return guides.map((entry) => ({
+    params: { slug: entry.id.replace(/^estate-planning\//, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const schema = faqSchema(entry.data.faq);
+const crumbs = [{ name: 'Estate planning', href: '/estate-planning/' }, { name: entry.data.title }];
+---
+
+<Layout metadata={{ title: entry.data.title, description: entry.data.description }} breadcrumbs={crumbs}>
+  {schema && <StructuredData slot="head" schema={schema} />}
+  <ContentArticle title={entry.data.title} answer={entry.data.answer} breadcrumbs={crumbs} faq={entry.data.faq}>
+    <Content />
+  </ContentArticle>
+</Layout>

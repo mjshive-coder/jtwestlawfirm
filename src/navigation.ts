@@ -1,40 +1,53 @@
 import { getPermalink } from './utils/permalinks';
+import { site } from './data/site';
 
 export const headerData = {
   links: [
-    { text: 'Services', href: getPermalink('/services') },
+    { text: 'Probate', href: getPermalink('/probate') },
+    { text: 'Estate Planning', href: getPermalink('/estate-planning') },
+    { text: 'Locations', href: getPermalink('/locations') },
+    { text: 'Resources', href: getPermalink('/resources') },
     { text: 'About', href: getPermalink('/about') },
-    { text: 'FAQ', href: getPermalink('/faq') },
     { text: 'Contact', href: getPermalink('/contact') },
   ],
-  actions: [{ text: 'Call Today 888-413-2595', href: 'tel:888-413-2595' }],
+  actions: [{ text: `Call ${site.phone}`, href: site.phoneHref }],
 };
 
 export const footerData = {
   links: [
     {
-      title: 'Firm',
+      title: 'Probate',
       links: [
-        { text: 'Services', href: getPermalink('/services') },
-        { text: 'About', href: getPermalink('/about') },
-        { text: 'FAQ', href: getPermalink('/faq') },
-        { text: 'Contact', href: getPermalink('/contact') },
+        { text: 'Probate help', href: getPermalink('/probate') },
+        { text: 'First steps after a loss', href: getPermalink('/probate/first-steps-after-a-loss') },
+        { text: 'Idaho probate process', href: getPermalink('/probate/idaho-probate-process') },
+        { text: 'Small estate affidavit', href: getPermalink('/probate/small-estate-affidavit') },
       ],
     },
     {
-      title: 'Practice',
+      title: 'Estate planning',
       links: [
-        { text: 'Estate Planning', href: getPermalink('/services') + '#estate-planning' },
-        { text: 'Probate', href: getPermalink('/services') + '#probate' },
-        { text: 'Power of Attorney', href: getPermalink('/services') + '#power-of-attorney' },
-        { text: 'Adoption', href: getPermalink('/services') + '#adoption' },
+        { text: 'Plan ahead', href: getPermalink('/estate-planning') },
+        { text: 'Wills', href: getPermalink('/estate-planning/wills') },
+        { text: 'Revocable living trusts', href: getPermalink('/estate-planning/revocable-living-trusts') },
+        { text: 'Powers of attorney', href: getPermalink('/estate-planning/powers-of-attorney') },
+      ],
+    },
+    {
+      title: 'Firm',
+      links: [
+        { text: 'Locations', href: getPermalink('/locations') },
+        { text: 'Resources', href: getPermalink('/resources') },
+        { text: 'FAQ', href: getPermalink('/faq') },
+        { text: 'About', href: getPermalink('/about') },
+        { text: 'Contact', href: getPermalink('/contact') },
       ],
     },
   ],
-  secondaryLinks: [],
+  secondaryLinks: [
+    { text: 'Privacy', href: getPermalink('/privacy') },
+    { text: 'Disclaimer', href: getPermalink('/disclaimer') },
+  ],
   socialLinks: [],
-  footNote: `
-    J. West Law Firm, PLLC · Call <a class="underline" href="tel:888-413-2595">888-413-2595</a>
-    · <a class="underline" href="mailto:info@JWestLawFirm.com">info@JWestLawFirm.com</a>
-  `,
+  footNote: '',
 };

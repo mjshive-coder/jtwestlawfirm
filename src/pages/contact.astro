@@ -1,85 +1,59 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import StructuredData from '~/components/common/StructuredData.astro';
-import { legalServiceSchema } from '~/data/firm';
+import Breadcrumbs from '~/components/Breadcrumbs.astro';
+import { formDisclaimer, officePublished, site } from '~/data/site';
 
 const metadata = {
   title: 'Contact',
-  description: 'Contact J. West Law Firm, PLLC. Call 888-413-2595 or email info@JWestLawFirm.com.',
+  description: `Contact J. West Law Firm at ${site.phone} or ${site.email}.`,
 };
 ---
 
-<Layout metadata={metadata}>
-  <StructuredData slot="head" schema={legalServiceSchema} />
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-14 md:py-16">
-    <h1 class="text-4xl md:text-5xl font-heading text-heading">Feel free to keep in touch</h1>
-    <p class="mt-5 text-lg leading-relaxed max-w-3xl">
-      We are here to help you with any inquiries you may have about our products and services. Please feel free to call
-      or email us, or use our contact form to get in touch with us. We look forward to hearing from you!
+<Layout metadata={metadata} breadcrumbs={[{ name: 'Contact' }]}>
+  <section class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <Breadcrumbs items={[{ name: 'Contact' }]} />
+    <h1 class="mt-4 font-heading text-4xl text-[#283985] md:text-5xl">Contact the firm</h1>
+    <p class="mt-5 text-lg leading-relaxed">
+      Call <a class="underline" href={site.phoneHref}>{site.phone}</a> or email
+      <a class="underline" href={`mailto:${site.email}`}>{site.email}</a>. The practice is based in Coeur d’Alene.
     </p>
-
-    <div class="mt-8 grid md:grid-cols-3 gap-4">
-      <a class="rounded-xl bg-white p-5 shadow-sm" href="tel:888-413-2595">
-        <p class="text-sm uppercase tracking-wide text-muted">Phone</p>
-        <p class="mt-1 text-lg text-heading font-semibold">888-413-2595</p>
-      </a>
-      <a class="rounded-xl bg-white p-5 shadow-sm" href="mailto:info@JWestLawFirm.com">
-        <p class="text-sm uppercase tracking-wide text-muted">Email</p>
-        <p class="mt-1 text-lg text-heading font-semibold">info@JWestLawFirm.com</p>
-      </a>
-      <div class="rounded-xl bg-white p-5 shadow-sm">
-        <p class="text-sm uppercase tracking-wide text-muted">Service area</p>
-        <p class="mt-1 text-lg text-heading font-semibold">Idaho, Texas, and Oklahoma</p>
-      </div>
-    </div>
-
-    <form
-      class="mt-10 rounded-xl bg-white p-6 md:p-8 shadow-sm max-w-2xl"
-      action="https://formsubmit.co/info@JWestLawFirm.com"
-      method="POST"
-    >
+    {
+      officePublished && (
+        <p class="mt-4">
+          {site.office.street}, {site.office.city}, {site.office.region} {site.office.postalCode}
+          {site.office.hours && <span> · {site.office.hours}</span>}
+        </p>
+      )
+    }
+    <form class="mt-8 rounded-2xl bg-white p-6 shadow-sm" action={`https://formsubmit.co/${site.email}`} method="POST">
       <input type="hidden" name="_subject" value="J. West Law Firm website inquiry" />
-      <input type="hidden" name="_captcha" value="false" />
       <input type="hidden" name="_template" value="table" />
       <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
-
       <label class="block text-sm font-medium" for="name">Name</label>
-      <input class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3" type="text" id="name" name="name" />
-
+      <input class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3" id="name" name="name" type="text" />
       <label class="block text-sm font-medium" for="email">Email</label>
       <input
         class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
-        type="email"
         id="email"
         name="email"
+        type="email"
         required
       />
-
       <label class="block text-sm font-medium" for="subject">Subject</label>
       <input
         class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
-        type="text"
         id="subject"
         name="subject"
+        type="text"
       />
-
       <label class="block text-sm font-medium" for="message">Message</label>
       <textarea
-        class="mt-1 mb-6 w-full rounded-lg border border-gray-200 px-4 py-3"
+        class="mt-1 mb-4 w-full rounded-lg border border-gray-200 px-4 py-3"
         id="message"
         name="message"
         rows="5"></textarea>
-
-      <button class="btn-primary" type="submit">SEND MESSAGE</button>
+      <p class="mb-4 text-sm leading-relaxed">{formDisclaimer}</p>
+      <button class="rounded-full bg-[#283985] px-5 py-3 font-semibold text-white" type="submit">Send message</button>
     </form>
-
-    <div class="mt-10 overflow-hidden rounded-xl shadow-sm">
-      <iframe
-        title="Map of Kootenai County"
-        src="https://maps.google.com/maps?q=Kootenai%20County&t=m&z=11&output=embed&iwloc=near"
-        class="w-full h-80 border-0"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
   </section>
 </Layout>

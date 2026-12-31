@@ -1,119 +1,57 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
-import StructuredData from '~/components/common/StructuredData.astro';
-import { legalServiceSchema } from '~/data/firm';
+import LatestArticles from '~/components/LatestArticles.astro';
+import { site } from '~/data/site';
 import lawyer from '~/assets/images/lawyer-on-laptop.png';
-import planFuture from '~/assets/images/plan-your-future.png';
-import callToday from '~/assets/images/call-today.png';
 
 const metadata = {
-  title: 'Estate planning made easy',
+  title: 'Probate and estate planning in North Idaho',
   ignoreTitleTemplate: true,
   description:
-    'Personalized expert planning you won’t find with internet apps and websites. Estate planning in Idaho, Texas, and Oklahoma, and probate services in North Idaho.',
+    'J. West Law Firm helps families with probate in North Idaho and estate planning in Idaho and Texas. Call 888-413-2595.',
 };
-
-const services = [
-  {
-    title: 'Personalized Estate Planning Solutions for You',
-    text: 'Our estate planning service helps you secure your family’s future by creating a personalized plan that fits your needs and wishes.',
-    href: '/personalized-estate-planning-solutions-for-you/',
-  },
-  {
-    title: 'Easing the Burden: Probate Made Simple in north idaho',
-    text: 'Losing a loved one is tough, if you are in need of probate in North Idaho, we’re here to help you navigate that complex process with ease and support; or to avoid it all-together by preparing an estate plan now.',
-    href: '/easing-the-burden-probate-made-simple/',
-  },
-  {
-    title: 'Estate Planning Made Easy: Wills & Trusts',
-    text: 'Need to plan for the future? Let us help you decide if a Power of Attorney, Will, or Trust is right for you. then, our personal service and accessibility will see you through until the process is complete, making your planning easy and stress free.',
-    href: '/estate-planning-made-easy-wills-trusts/',
-  },
-  {
-    title: 'Shield Your Assets with Expert Care',
-    text: 'Protect your assets from taxation and other losses for generations, ensuring peace of mind and safeguarding what’s important to you.',
-    href: '/shield-your-assets-with-expert-care/',
-  },
-];
 ---
 
 <Layout metadata={metadata}>
-  <StructuredData slot="head" schema={legalServiceSchema} />
-
-  <section class="bg-page">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <p class="text-sm tracking-[0.18em] uppercase text-primary font-semibold">J. West Law Firm, PLLC</p>
-        <h1 class="mt-3 text-4xl md:text-5xl font-heading text-heading leading-tight">Estate planning made easy</h1>
-        <p class="mt-5 text-xl text-primary">
-          Personalized expert planning you won’t find with internet apps and websites.
-        </p>
-        <p class="mt-4 text-lg leading-relaxed">
-          Providing stress-free planning in Idaho, Texas, and Oklahoma, and compassionate probate services in North
-          Idaho.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn-primary" href="tel:888-413-2595">Call Today 888-413-2595</a>
-          <a class="btn" href="/contact/">Contact the firm</a>
-        </div>
-      </div>
-      <img
-        src={lawyer.src}
-        alt="Leading You Through Estate Planning and Probate"
-        class="w-full rounded-lg shadow-lg object-cover"
-        width="1024"
-        height="576"
-      />
+  <section class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
+    <div>
+      <p class="text-sm font-semibold uppercase tracking-[0.16em] text-[#283985]">{site.name}</p>
+      <h1 class="mt-3 font-heading text-4xl leading-tight text-[#283985] md:text-5xl">
+        Clear help after a loss, and careful planning ahead
+      </h1>
+      <p class="mt-5 text-lg leading-relaxed">
+        Based in Coeur d’Alene. Probate help for North Idaho families. Estate planning for clients in Idaho and Texas.
+      </p>
     </div>
+    <Image
+      src={lawyer}
+      alt="Attorney reviewing estate planning and probate documents"
+      class="w-full rounded-2xl object-cover shadow-lg"
+      widths={[640, 1024]}
+      sizes="(min-width: 768px) 50vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
   </section>
 
   <section class="bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16">
-      <h2 class="text-3xl md:text-4xl font-heading text-heading text-center">Services we provide</h2>
-      <div class="mt-10 grid sm:grid-cols-2 gap-6">
-        {
-          services.map((item) => (
-            <a href={item.href} class="block rounded-xl bg-[#F3F4F6] p-6 hover:shadow-md transition">
-              <h3 class="text-xl font-semibold text-heading">{item.title}</h3>
-              <p class="mt-3 leading-relaxed text-primary">{item.text}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-page">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 grid md:grid-cols-2 gap-10 items-center">
-      <div>
-        <h2 class="text-3xl md:text-4xl font-heading text-heading">Securing legacy & Empowering Family with Trusts</h2>
-        <p class="mt-5 leading-relaxed">
-          Many of us want to ensure our assets are passed to our loved ones without hassle, and protected after being
-          distributed, if possible. Our firm will help you select an appropriate estate plan that may include avoiding
-          probate, eliminating taxes, and protecting your assets from, unexpected medical debts, beneficiaries who may
-          need help managing their gift, divorce or unexpected death of a beneficiary.
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-14 sm:px-6 md:grid-cols-2">
+      <a class="rounded-2xl border border-[#e6e1e4] p-8 hover:shadow-md" href="/probate/">
+        <p class="text-sm font-semibold uppercase tracking-wide text-[#3E52AC]">After a death</p>
+        <h2 class="mt-3 font-heading text-3xl text-[#283985]">Someone has passed away</h2>
+        <p class="mt-3 leading-relaxed">
+          Probate help, first steps, and Idaho small-estate information for families in North Idaho.
         </p>
-        <ul class="mt-5 list-disc pl-5 leading-relaxed">
-          <li>
-            We have decades of experience in providing comprehensive estate planning services. Whether you need help
-            with drafting a basic will or creating complex trusts, we have the knowledge and expertise to meet your
-            specific needs.
-          </li>
-        </ul>
-        <a class="btn-primary mt-8 inline-flex" href="/securing-legacies-empowering-families-with-trusts/"
-          >Securing Legacies: Empowering Families with Trusts</a
-        >
-      </div>
-      <div class="grid gap-4">
-        <img
-          src={planFuture.src}
-          alt="Plan your future"
-          class="w-full rounded-lg object-cover"
-          width="1024"
-          height="576"
-        />
-        <img src={callToday.src} alt="Call today" class="w-full rounded-lg object-cover" width="1024" height="576" />
-      </div>
+      </a>
+      <a class="rounded-2xl border border-[#e6e1e4] p-8 hover:shadow-md" href="/estate-planning/">
+        <p class="text-sm font-semibold uppercase tracking-wide text-[#3E52AC]">Before a crisis</p>
+        <h2 class="mt-3 font-heading text-3xl text-[#283985]">Plan ahead</h2>
+        <p class="mt-3 leading-relaxed">
+          Wills, trusts, powers of attorney, and health care documents for Idaho and Texas clients.
+        </p>
+      </a>
     </div>
   </section>
+  <LatestArticles />
 </Layout>
