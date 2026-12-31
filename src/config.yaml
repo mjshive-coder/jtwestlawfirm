@@ -1,0 +1,69 @@
+site:
+  name: J. West Law Firm, PLLC
+  site: 'https://www.jwestlawfirm.com'
+  base: '/'
+  trailingSlash: true
+
+  googleSiteVerificationId: ''
+
+metadata:
+  title:
+    default: J. West Law Firm, PLLC
+    template: '%s — J. West Law Firm, PLLC'
+  description: 'Personalized estate planning in Idaho, Texas, and Oklahoma, and compassionate probate services in North Idaho. Call 888-413-2595.'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: J. West Law Firm, PLLC
+    images:
+      - url: '~/assets/images/letterhead.jpg'
+        width: 1024
+        height: 234
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: en
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: false
+      permalink: '/%slug%'
+      robots:
+        index: false
+
+    list:
+      isEnabled: false
+      pathname: 'blog'
+      robots:
+        index: false
+
+    category:
+      isEnabled: false
+      pathname: 'category'
+      robots:
+        index: false
+
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only'

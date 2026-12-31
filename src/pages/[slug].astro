@@ -1,0 +1,32 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { legalServiceSchema } from '~/data/firm';
+import { legacyPages } from '~/data/legacy-pages';
+
+export function getStaticPaths() {
+  return legacyPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const metadata = {
+  title: page.title,
+  description: page.description,
+};
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={legalServiceSchema} />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+    <h1 class="text-4xl md:text-5xl font-heading text-heading">{page.title}</h1>
+    <div class="mt-8 space-y-5">
+      {page.paragraphs.map((paragraph) => <p class="leading-relaxed text-lg">{paragraph}</p>)}
+    </div>
+    <p class="mt-10">
+      <a class="btn-primary" href="tel:888-413-2595">Call Today 888-413-2595</a>
+    </p>
+  </article>
+</Layout>

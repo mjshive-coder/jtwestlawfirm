@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.jwestlawfirm.com/sitemap-index.xml

@@ -1,0 +1,70 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { legalServiceSchema } from '~/data/firm';
+
+const metadata = {
+  title: 'FAQ',
+  description: 'Frequently asked questions about estate planning, wills, trusts, powers of attorney, and probate.',
+};
+
+const faqs = [
+  {
+    q: 'Why not just add my relatives to my deeds and bank accounts?',
+    a: 'A common mistake. Sometimes called self-help estate planning, adding loved ones, even trusted loved ones, as owners of your property…',
+  },
+  {
+    q: 'What are beneficiary designations and payable on death accounts?',
+    a: 'Beneficiary designations, sometimes called payable on death provisions, are often used on retirement accounts, life insurance policies, bank accounts, brokerage…',
+  },
+  {
+    q: 'What does intestacy mean?',
+    a: 'If you die without a Will, you have died intestate. The laws of your state will dictate how to dispose…',
+  },
+  {
+    q: 'What is a living will?',
+    a: 'Sometimes called a Directive to Physicians, a Living Will allows you to state your medial treatment wishes in the event…',
+  },
+  {
+    q: 'What is a power of attorney and when do I need one?',
+    a: 'A Power of Attorney allows you to appoint someone you know and trust to make decisions on your behalf. A…',
+  },
+  {
+    q: 'What is a Will?',
+    a: 'A will is a document which, when prepared and signed according to law, describes how you would like the property…',
+  },
+  {
+    q: 'Who should have a revocable living trust?',
+    a: 'A revocable living trust is useful for most anyone who owns assets held under some form of title, such as…',
+  },
+  {
+    q: 'What is a revocable living trust?',
+    a: 'A revocable living trust is an agreement between three parties: 1) The Trust-makers; 2) The Trustee(s) (or Trust Managers); and…',
+  },
+  {
+    q: 'What is probate?',
+    a: 'Probate a legal process by which ownership rights from the estate of a deceased person are counted and transferred in…',
+  },
+];
+---
+
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={legalServiceSchema} />
+  <section class="max-w-3xl mx-auto px-4 sm:px-6 py-14 md:py-16">
+    <h1 class="text-4xl md:text-5xl font-heading text-heading">Frequently Asked Questions</h1>
+    <p class="mt-5 leading-relaxed">
+      Below are some commonly asked questions. Please reach out to us via our contact page if you have a question not
+      addressed.
+    </p>
+    <div class="mt-8 space-y-3">
+      {
+        faqs.map((item) => (
+          <details class="rounded-xl bg-white p-5 shadow-sm">
+            <summary class="cursor-pointer font-semibold text-heading">{item.q}</summary>
+            <p class="mt-3 leading-relaxed">{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
